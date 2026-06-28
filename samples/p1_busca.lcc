@@ -1,0 +1,134 @@
+// =====================================================================
+// p1_busca.lcc
+// Programa de exemplo na linguagem LCC-2026-1
+// Tema: operacoes sobre vetores (preenchimento, busca linear,
+//       busca binaria e somatorios).
+// INE5622 - Introducao a Compiladores - Analisador Lexico e Sintatico
+// Grupo: Lucas Barao e Mateus Silva Teixeira
+// =====================================================================
+
+// Preenche um vetor com uma progressao aritmetica e imprime o primeiro valor.
+def preenche(int n, int passo)
+{
+    int vetor[100];
+    int i;
+    int valor;
+    valor = 0;
+    for (i = 0; i < n; i = i + 1)
+    {
+        vetor[i] = valor;
+        valor = valor + passo;
+    }
+    print vetor[0];
+    return;
+}
+
+// Busca linear: percorre todo o vetor procurando a chave.
+def busca_linear(int n, int chave)
+{
+    int vetor[100];
+    int i;
+    int pos;
+    pos = -1;
+    for (i = 0; i < n; i = i + 1)
+    {
+        if (vetor[i] == chave)
+        {
+            pos = i;
+            break;
+        }
+    }
+    print pos;
+    return;
+}
+
+// Busca binaria sobre um vetor (supostamente ordenado).
+def busca_binaria(int n, int chave)
+{
+    int vetor[100];
+    int ini;
+    int fim;
+    int meio;
+    int achou;
+    ini = 0;
+    fim = n - 1;
+    achou = -1;
+    for (meio = 0; ini <= fim; meio = meio + 1)
+    {
+        meio = (ini + fim) / 2;
+        if (vetor[meio] == chave)
+        {
+            achou = meio;
+            ini = fim + 1;
+        }
+        else
+        {
+            if (vetor[meio] < chave)
+            {
+                ini = meio + 1;
+            }
+            else
+            {
+                fim = meio - 1;
+            }
+        }
+    }
+    print achou;
+    return;
+}
+
+// Soma de todos os inteiros no intervalo [a, b].
+def soma_intervalo(int a, int b)
+{
+    int s;
+    int i;
+    s = 0;
+    for (i = a; i <= b; i = i + 1)
+    {
+        s = s + i;
+    }
+    print s;
+    return;
+}
+
+// Calcula o resto e o quociente da divisao inteira (exercita % e /).
+def divide(int x, int y)
+{
+    int q;
+    int r;
+    q = x / y;
+    r = x % y;
+    print q;
+    print r;
+    return;
+}
+
+// Funcao principal: le parametros e chama as demais funcoes.
+def principal()
+{
+    int n;
+    int chave;
+    int passo;
+    int um;
+    int r;
+    n = 50;
+    chave = 24;
+    passo = 2;
+    um = 1;
+    read n;
+    read chave;
+    r = preenche(n, passo);
+    r = busca_linear(n, chave);
+    r = busca_binaria(n, chave);
+    r = soma_intervalo(um, n);
+    r = divide(n, chave);
+    if (n > chave)
+    {
+        print n;
+    }
+    else
+    {
+        print chave;
+    }
+    return;
+}

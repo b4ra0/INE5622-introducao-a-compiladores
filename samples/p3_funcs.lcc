@@ -1,0 +1,138 @@
+// =====================================================================
+// p3_funcs.lcc
+// Programa de exemplo na linguagem LCC-2026-1
+// Tema: variedade de recursos da linguagem - tipos string/float/int,
+//       null, read/print, break, blocos aninhados, if/else encadeado
+//       e a constante literal de string.
+// INE5622 - Introducao a Compiladores - Analisador Lexico e Sintatico
+// Grupo: Lucas Barao e Mateus Silva Teixeira
+// =====================================================================
+
+// Demonstra os tipos e a constante null.
+def tipos()
+{
+    int inteiro;
+    float real;
+    string texto;
+    string vazio;
+    inteiro = 42;
+    real = 3.14159;
+    texto = "compiladores";
+    vazio = null;
+    print inteiro;
+    print real;
+    print texto;
+    return;
+}
+
+// Conta de 0 ate o limite, parando com break ao atingir um alvo.
+def conta(int limite, int alvo)
+{
+    int i;
+    int parou;
+    parou = 0;
+    for (i = 0; i < limite; i = i + 1)
+    {
+        if (i == alvo)
+        {
+            parou = i;
+            break;
+        }
+        print i;
+    }
+    print parou;
+    return;
+}
+
+// Classifica um numero em faixas usando if/else encadeado.
+def classifica(int valor)
+{
+    string faixa;
+    if (valor < 0)
+    {
+        faixa = "negativo";
+    }
+    else
+    {
+        if (valor == 0)
+        {
+            faixa = "zero";
+        }
+        else
+        {
+            if (valor < 10)
+            {
+                faixa = "pequeno";
+            }
+            else
+            {
+                faixa = "grande";
+            }
+        }
+    }
+    print faixa;
+    return;
+}
+
+// Demonstra blocos aninhados, escopo e a instrucao vazia.
+def blocos()
+{
+    int a;
+    a = 1;
+    {
+        int b;
+        b = 2;
+        {
+            int c;
+            c = a + b;
+            print c;
+        }
+        print b;
+    }
+    ;
+    print a;
+    return;
+}
+
+// Le valores e acumula em um vetor enquanto forem positivos.
+def acumula(int n)
+{
+    int dados[50];
+    int i;
+    int total;
+    total = 0;
+    for (i = 0; i < n; i = i + 1)
+    {
+        read dados[i];
+        if (dados[i] > 0)
+        {
+            total = total + dados[i];
+        }
+        else
+        {
+            total = total - 1;
+        }
+    }
+    print total;
+    return;
+}
+
+// Funcao principal: orquestra as demais.
+def principal()
+{
+    int n;
+    int alvo;
+    int valor;
+    int r;
+    n = 10;
+    alvo = 7;
+    valor = 5;
+    read n;
+    read alvo;
+    r = tipos();
+    r = conta(n, alvo);
+    r = classifica(valor);
+    r = blocos();
+    r = acumula(n);
+    return;
+}

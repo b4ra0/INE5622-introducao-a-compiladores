@@ -1,0 +1,16 @@
+[package]
+name = "lcc-analyzer"
+version = "1.0.0"
+edition = "2021"
+# Analisador lexico e sintatico para a linguagem LCC-2026-1 (INE5622).
+
+[[bin]]
+name = "lcc-analyzer"
+path = "src/main.rs"
+
+# Perfil de release otimizado para o menor tempo de execucao (quesito T3).
+[profile.release]
+opt-level = 3      # otimizacao maxima
+panic = "abort"    # sem tabelas de unwinding -> binario menor / inicio mais rapido
+strip = true       # remove simbolos de debug -> binario menor
+codegen-units = 1  # melhor geracao de codigo (projeto pequeno: nao afeta o build)

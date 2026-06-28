@@ -1,6 +1,10 @@
 # Artefatos de compilacao do Rust/Cargo
 /target
 
+# Artefatos do Python
+__pycache__/
+*.pyc
+
 # Arquivos temporarios / de editor / de sistema operacional
 *.swp
 *.swo

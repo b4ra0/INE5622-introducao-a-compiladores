@@ -1,0 +1,137 @@
+// =====================================================================
+// p2_matrix.lcc
+// Programa de exemplo na linguagem LCC-2026-1
+// Tema: operacoes com matrizes e vetores, alocacao dinamica (new),
+//       e uso de todos os operadores aritmeticos e relacionais.
+// INE5622 - Introducao a Compiladores - Analisador Lexico e Sintatico
+// Grupo: Lucas Barao e Mateus Silva Teixeira
+// =====================================================================
+
+// Soma elemento a elemento de duas matrizes n x n.
+def soma_matriz(int n)
+{
+    float A[10][10];
+    float B[10][10];
+    float C[10][10];
+    int i;
+    int j;
+    for (i = 0; i < n; i = i + 1)
+    {
+        for (j = 0; j < n; j = j + 1)
+        {
+            C[i][j] = A[i][j] + B[i][j];
+        }
+    }
+    print C[0][0];
+    return;
+}
+
+// Produto de duas matrizes n x n acumulando em soma.
+def multiplica_matriz(int n)
+{
+    float A[10][10];
+    float B[10][10];
+    float C[10][10];
+    float soma;
+    int i;
+    int j;
+    int k;
+    for (i = 0; i < n; i = i + 1)
+    {
+        for (j = 0; j < n; j = j + 1)
+        {
+            soma = 0.0;
+            for (k = 0; k < n; k = k + 1)
+            {
+                soma = soma + A[i][k] * B[k][j];
+            }
+            C[i][j] = soma;
+        }
+    }
+    return;
+}
+
+// Alocacao dinamica de vetores e matrizes com new.
+def aloca(int n, int m)
+{
+    int vetor;
+    float matriz;
+    string nomes;
+    vetor = new int[n];
+    matriz = new float[n][m];
+    nomes = new string[n];
+    return;
+}
+
+// Exercita todos os operadores aritmeticos: + - * / %
+def aritmetica(int a, int b, int c)
+{
+    int r1;
+    int r2;
+    int r3;
+    float media;
+    r1 = a + b - c;
+    r2 = a * b / c;
+    r3 = a % b + c * a;
+    media = (a + b + c) / c;
+    print r1;
+    print r2;
+    print r3;
+    print media;
+    return;
+}
+
+// Exercita todos os operadores relacionais em condicoes.
+def compara(int x, int y)
+{
+    int maior;
+    maior = 0;
+    if (x < y)
+    {
+        maior = y;
+    }
+    if (x > y)
+    {
+        maior = x;
+    }
+    if (x <= y)
+    {
+        print x;
+    }
+    if (x >= y)
+    {
+        print y;
+    }
+    if (x == y)
+    {
+        print x;
+    }
+    if (x != y)
+    {
+        print maior;
+    }
+    return;
+}
+
+// Funcao principal.
+def principal()
+{
+    int n;
+    int m;
+    int a;
+    int b;
+    int c;
+    int r;
+    n = 4;
+    m = 4;
+    a = 6;
+    b = 3;
+    c = 2;
+    read n;
+    r = soma_matriz(n);
+    r = multiplica_matriz(n);
+    r = aloca(n, m);
+    r = aritmetica(a, b, c);
+    r = compara(a, b);
+    return;
+}

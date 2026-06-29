@@ -1,6 +1,6 @@
 """Analisador lexico (AL): scanner que le o fonte byte a byte, implementado como
 um diagrama de transicoes (automato finito). Rastreia linha/coluna, constroi a
-tabela de simbolos e reporta o primeiro erro lexico. (Equivale a src/lexer.rs.)
+tabela de simbolos e reporta o primeiro erro lexico.
 
 O buffer fonte recebido DEVE terminar com um byte sentinela 0 (anexado em main)."""
 

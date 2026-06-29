@@ -4,7 +4,7 @@ construcao (UMA UNICA VEZ) da tabela de reconhecimento LL(1).
 A tabela e construida a partir das producoes: calcula-se NULLABLE, FIRST e FOLLOW
 e, entao, M[nao-terminal][terminal] = numero da producao. Conjuntos de terminais
 sao representados como inteiros usados como bitmasks (1 << codigo).
-(Equivale a src/grammar.rs da versao em Rust.)"""
+"""
 
 from tokens import (
     NUM_TERM, TK_EOF, token_name,

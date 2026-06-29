@@ -1,6 +1,6 @@
 """Geracao da saida: lista de tokens, tabela de simbolos e mensagens de erro.
 Tudo e acumulado em uma lista de strings e impresso de uma so vez em main,
-evitando I/O no laco quente. (Equivale a src/output.rs.)"""
+evitando I/O no laco quente."""
 
 from grammar import is_nt, sym_name
 from tokens import (

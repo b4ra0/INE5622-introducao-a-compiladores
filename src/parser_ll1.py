@@ -1,6 +1,6 @@
 """Analisador sintatico (AS): parser preditivo LL(1) dirigido por tabela, com
 pilha explicita. NAO e recursivo-descendente: o reconhecimento da pertinencia e
-feito exclusivamente pela tabela + pilha. (Equivale a src/parser.rs.)"""
+feito exclusivamente pela tabela + pilha."""
 
 from grammar import PRODS, NT_BASE, PROGRAM, nt, is_nt
 from tokens import TK_EOF

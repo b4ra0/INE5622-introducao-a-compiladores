@@ -1,6 +1,6 @@
 """Tabela de simbolos: uma entrada por identificador distinto, contendo a lista
 de ocorrencias (linha, coluna). Tambem faz "interning": o fluxo de tokens guarda
-um id inteiro em vez de copiar o lexema. (Equivale a src/symtab.rs.)"""
+um id inteiro em vez de copiar o lexema."""
 
 
 class SymTab:

@@ -1,5 +1,5 @@
 """Definicao dos tokens — contrato compartilhado entre o analisador lexico (AL)
-e o analisador sintatico (AS). (Equivale a src/token.rs da versao em Rust.)"""
+e o analisador sintatico (AS)."""
 
 # --- Codigos de token (categorias inteiras; faixas agrupadas) ---
 TK_EOF = 0  # tambem o marcador de fim de entrada '$'
